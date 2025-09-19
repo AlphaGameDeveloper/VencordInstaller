@@ -190,6 +190,14 @@ jobs:
           name: VencordInstaller-windows
           path: windows
 
+      - name: Generate SHA256 checksums
+        run: |
+          cd linux && sha256sum VencordInstallerCli-linux > ../SHA256SUMS.txt
+          cd ../macos && sha256sum VencordInstaller.MacOS.zip >> ../SHA256SUMS.txt
+          cd ../windows && sha256sum VencordInstaller.exe >> ../SHA256SUMS.txt
+          sha256sum VencordInstallerCli.exe >> ../SHA256SUMS.txt
+
+          cd ..
       - name: Create the release
         uses: softprops/action-gh-release@1e07f4398721186383de40550babbdf2b84acfc5 # v1
         env:
@@ -202,3 +210,4 @@ jobs:
             linux/VencordInstallerCli-linux
             macos/VencordInstaller.MacOS.zip
             windows/VencordInstalle*.exe
+            SHA256SUMS.txt
